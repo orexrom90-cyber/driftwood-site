@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Driftwood, the travel journal that finds the story in your photos</title>
+<meta name="description" content="Driftwood turns the photos you took and the notes you left along the way into a written story of your trip.">
+<meta name="theme-color" content="#5E6C74">
+<meta property="og:title" content="Driftwood">
+<meta property="og:description" content="Turns the photos you took and the notes you left along the way into a written story of your trip.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://orexrom90-cyber.github.io/driftwood-site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ysa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#question">Skip to how it works</a>
+
+<main id="top">
+
+<!-- The tide -->
+<section id="tide" aria-label="Introduction">
+  <div class="stage">
+    <canvas class="sand" aria-hidden="true"></canvas>
+
+    <div class="scatter" aria-hidden="true">
+      <img class="print i-ferry"   src="img/ferry.webp"   alt="">
+      <img class="print i-dunes"   src="img/dunes.webp"   alt="">
+      <img class="print i-ripples" src="img/ripples.webp" alt="">
+      <img class="print i-mug"     src="img/mug.webp"     alt="">
+      <img class="print i-stones"  src="img/stones.webp"  alt="">
+      <img class="print i-dog"     src="img/dog.webp"     alt="">
+      <img class="print i-shells"  src="img/shells.webp"  alt="">
+      <img class="print i-hut"     src="img/hut.webp"     alt="">
+      <p class="slip i-n1">ferry 40 min late. nobody minds??</p>
+      <p class="slip i-n2">rained at ten to four, as promised</p>
+      <p class="slip i-n3">find out dog’s name</p>
+    </div>
+
+    <article class="spread" aria-label="A finished Driftwood story">
+      <div class="page left"><img src="img/aerial.webp" alt="A curve of pale beach and green dunes on the Isle of Harris, seen from the air"></div>
+      <div class="page right">
+        <h2>Four days on Harris</h2>
+        <p>The ferry was forty minutes late, and nobody on the pier seemed to mind. By the time we reached Luskentyre the tide was so far out that the beach had turned into a floor.</p>
+        <p class="more">We took our shoes off and walked for an hour towards water that never got any closer.</p>
+        <div class="pair">
+          <img src="img/ripples.webp" alt="Rippled wet sand running to the hills, with one small figure far out">
+          <img src="img/shells.webp" alt="A handful of small shells held in an open palm">
+        </div>
+      </div>
+    </article>
+
+    <canvas class="water" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <a class="logo" href="#top">Driftwood</a>
+      <nav aria-label="Main">
+        <a class="hide-s" href="#sources">How it writes</a>
+        <a class="hide-s" href="#shelf">Books</a>
+        <a class="hide-s" href="#price">Price</a>
+        <a href="#start">Get the app</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <h1>Your trip is in there somewhere.</h1>
+      <div class="hero-row">
+        <p>Driftwood turns your photos, and the notes you left along the way, into the story of where you went.</p>
+        <a class="btn light" href="#start">Get the app</a>
+      </div>
+    </div>
+
+    <div class="under">
+      <h2>Driftwood goes through all of it.</h2>
+      <p>214 photos, nine notes, one ferry ticket. It works out where you were, who was there and what order it happened in.</p>
+    </div>
+    <div class="melt" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- One question a day -->
+<section id="question">
+  <div class="wrap q-grid">
+    <div class="q-copy">
+      <h2>It asks one question a day.</h2>
+      <p>The rest of the time it stays in your pocket. There is nothing to post and no streak to keep, and it works without a signal.</p>
+      <p>In the evening, Driftwood picks the one thing your photos can’t explain, and asks. Answer in a few words, or don’t.</p>
+      <div class="q-list" role="group" aria-label="Example questions">
+        <button type="button" aria-pressed="true"  data-q="0">Who was the dog?</button>
+        <button type="button" aria-pressed="false" data-q="1">You stood here for an hour. What happened?</button>
+        <button type="button" aria-pressed="false" data-q="2">Twelve photos of a mug?</button>
+      </div>
+    </div>
+    <div class="phone" aria-live="polite">
+      <div class="screen">
+        <div class="bar"><span id="q-time">21:04</span><i></i><span>Harris</span></div>
+        <div class="q-photo">
+          <img class="on" src="img/dog.webp" alt="Someone in a hat walking a small red dog along the shoreline" loading="lazy">
+          <img src="img/stones.webp" alt="Tall standing stones in short grass" loading="lazy">
+          <img src="img/mug.webp" alt="A yellow mug on a windowsill, rain on the glass" loading="lazy">
+        </div>
+        <p class="q-ask" id="q-ask">Who was the dog?</p>
+        <p class="q-ans" id="q-ans">Biscuit! Belongs to the ferry café</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Where each line came from -->
+<section id="sources">
+  <div class="wrap">
+    <div class="s-head">
+      <h2>Every line comes from something you kept.</h2>
+      <p><span class="mouse">Point at</span><span class="touch">Tap</span> a sentence to see what it was written from. Driftwood doesn’t fill in gaps. If it doesn’t know, it leaves the line out.</p>
+    </div>
+    <div class="s-grid">
+      <div class="tale" id="tale">
+        <span class="ln" role="button" tabindex="0" data-s="0">The ferry was forty minutes late, and nobody on the pier seemed to mind.</span>
+        <span class="ln" role="button" tabindex="0" data-s="1">By the time we reached Luskentyre the tide was so far out that the beach had turned into a floor.</span>
+        <span class="ln" role="button" tabindex="0" data-s="2">Someone walked past with a small red dog called Biscuit, told us it would rain by four, and kept going.</span>
+        <span class="ln" role="button" tabindex="0" data-s="3">It rained at ten to four.</span>
+        <span class="ln" role="button" tabindex="0" data-s="4">We watched the rest of it from the kitchen window, taking turns with the good mug.</span>
+      </div>
+      <div class="src-col" id="src-col">
+        <div class="src" id="src" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How much it says -->
+<section id="length">
+  <div class="l-photo"><img src="img/surf.webp" alt="Waves folding onto an empty bay, seen from the grass above it" loading="lazy"></div>
+  <div class="l-copy">
+    <h2>Say less, or say more.</h2>
+    <p class="lead">Some trips want a page. Some want six words. Change it whenever you like, for the whole journal or for one afternoon.</p>
+    <fieldset class="len">
+      <legend class="vh">How much Driftwood writes</legend>
+      <label><input type="radio" name="len" value="0"><span>A caption</span></label>
+      <label><input type="radio" name="len" value="1"><span>A paragraph</span></label>
+      <label><input type="radio" name="len" value="2" checked><span>The whole afternoon</span></label>
+      <i class="puck" aria-hidden="true"></i>
+    </fieldset>
+    <div class="l-box" id="l-box" aria-live="polite">
+      <div class="l-text"><p>Above Luskentyre, before the rain.</p></div>
+      <div class="l-text"><p>We climbed up behind the bay to eat lunch out of the wind. From there you could see each wave arrive, fold over and disappear into the sand, and for a while nobody said anything.</p></div>
+      <div class="l-text on">
+        <p>We climbed up behind the bay to eat lunch out of the wind. Two rolls, one apple, the last of the ferry shortbread. From there you could see each wave arrive, fold over and disappear into the sand.</p>
+        <p>For a while nobody said anything. Then the far hill went, and the one in front of it, and we understood that the weather was on its way and that we had left both coats in the car.</p>
+        <p>We stayed for eleven more waves. Someone was counting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Books -->
+<section id="shelf">
+  <div class="wrap">
+    <div class="b-head">
+      <h2>Then put it on a shelf.</h2>
+      <p>Any story can be printed and bound in linen. The longer you were away, the thicker the spine.</p>
+    </div>
+  </div>
+  <div class="shelf-row" id="books" role="group" aria-label="Printed trips">
+    <button type="button" class="book b1" style="--t:58;--h:92" aria-expanded="false"><span class="spine">Lisbon, uphill</span><span class="cover"><img src="img/lisbon.webp" alt="" loading="lazy"><b>Lisbon, uphill</b><small>Five days in March</small></span></button>
+    <button type="button" class="book b2" style="--t:84;--h:100" aria-expanded="false"><span class="spine">Lofoten in the dark months</span><span class="cover"><img src="img/lofoten.webp" alt="" loading="lazy"><b>Lofoten in the dark months</b><small>Twelve days in January</small></span></button>
+    <button type="button" class="book b3 open" style="--t:50;--h:96" aria-expanded="true"><span class="spine">Four days on Harris</span><span class="cover"><img src="img/ripples.webp" alt="" loading="lazy"><b>Four days on Harris</b><small>Four days in September</small></span></button>
+    <button type="button" class="book b4" style="--t:64;--h:88" aria-expanded="false"><span class="spine">Sand, mostly</span><span class="cover"><img src="img/dune.webp" alt="" loading="lazy"><b>Sand, mostly</b><small>Seven days in November</small></span></button>
+    <button type="button" class="book b5" style="--t:104;--h:97" aria-expanded="false"><span class="spine">Japan by the back streets</span><span class="cover"><img src="img/japan.webp" alt="" loading="lazy"><b>Japan by the back streets</b><small>Three weeks in May</small></span></button>
+  </div>
+  <div class="board" aria-hidden="true"></div>
+</section>
+
+<!-- Price and questions -->
+<section id="price">
+  <div class="wrap p-grid">
+    <div>
+      <h2>Your first trip is free. After that, $38 a year.</h2>
+      <p class="lead">That covers every trip you take and every trip you’ve already taken. Printed books start at $45.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>Who can see my photos?</summary><p>You, and anyone you send a story to. Your photos aren’t used to train anything, and deleting a trip deletes its photos from Driftwood too.</p></details>
+      <details><summary>Does it work for old trips?</summary><p>Yes. Pick a folder or a range of dates and it starts from there. Old trips are a good place to begin, because you already know how they went.</p></details>
+      <details><summary>Can I change what it writes?</summary><p>Every word. Edit a sentence and Driftwood keeps your version, even if you ask it to rewrite the rest of the page.</p></details>
+      <details><summary>What if I travel with other people?</summary><p>Invite them to the trip. Everyone’s photos and notes go into one story, and it says who saw what.</p></details>
+      <details><summary>What happens if I stop paying?</summary><p>Your journals stay readable and you can export them as PDFs. You just can’t start new ones.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- The tide comes back -->
+<footer id="start">
+  <canvas class="water2" aria-hidden="true"></canvas>
+  <div class="wrap f-in">
+    <h2>Start with a trip you’ve already taken.</h2>
+    <form id="form" novalidate>
+      <label for="email">Your email. We’ll send a download link for iPhone and Android.</label>
+      <div class="field">
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="msg">
+        <button class="btn light" type="submit">Get the app</button>
+      </div>
+      <p id="msg" role="status"></p>
+    </form>
+    <div class="foot">
+      <a class="logo" href="#top">Driftwood</a>
+      <p>Photographs from Pexels.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="water.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
