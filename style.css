@@ -278,3 +278,5 @@ footer :focus-visible,.hero :focus-visible,.nav :focus-visible{outline-color:cur
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+.foot{flex-wrap:wrap;gap:8px 32px}.foot .logo{margin-right:auto}.foot p a{text-underline-offset:.2em;text-decoration-thickness:1px}
+.nav{gap:14px}.nav nav a{white-space:nowrap}@media (max-width:360px){.nav nav{gap:14px}.nav nav a{font-size:1.02rem}}
