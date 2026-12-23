@@ -49,8 +49,8 @@
   const UP = [
     ['The barrel', 'It belongs to the taller building behind. Street pressure gives out around the sixth floor, so the water is pumped up to a wooden tank and gravity brings it back down.'],
     ['The ledge', 'It throws the rain clear of the wall. Plenty of these look like stone and turn out to be pressed metal, painted to match.'],
-    ['The arch', 'The stone in the middle went in last. Until then a timber frame held the whole curve up, and once it was in place they could take the timber away.'],
-    ['The stairs', 'New York began asking for these in the 1860s, after a run of tenement fires. People have used them as bedrooms, gardens and box seats ever since.'],
+    ['The arch', 'The stone in the middle usually went in last. Until then a timber frame held the whole curve up, and it stayed there until the mortar had set.'],
+    ['The stairs', 'New York began asking for these in 1860, after a deadly fire in a tenement on Elm Street. People have used them as bedrooms, gardens and box seats ever since.'],
     ['The bottom ladder', 'It stops short so nobody can climb up from the street. In a fire, whoever is on the landing lets it down.']
   ];
   const tip = $('#tip'), box = $('#pins');
