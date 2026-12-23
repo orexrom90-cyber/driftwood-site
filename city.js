@@ -3,20 +3,27 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = matchMedia('(max-width:860px)');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const swap = (el, text) => { if (el.textContent === text) return; el.textContent = text; el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); };
+  // fade out, change, fade in; if it is asked again meanwhile, only the last text is shown
+  const change = (el, key, set) => {
+    if (el._key === key) return;
+    const first = el._key === undefined; el._key = key; clearTimeout(el._t);
+    if (calm || first) { set(); el.classList.remove('gone'); return; }
+    el.classList.add('gone'); el._t = setTimeout(() => { set(); el.classList.remove('gone'); }, 230);
+  };
+  const swap = (el, text) => change(el, text, () => { el.textContent = text; });
 
   /* Positions come from the 3D scene (blender/facade.py writes them), in % of the building.
      hours: when each window is lit, 17 = five in the afternoon, 26 = two at night. 'on' = lit from the start. */
   const HOUSE = {
     d: { rows: [66.422, 50.872, 35.322, 19.771], h: 13.953, cols: [40.75, 60.75, 80.75], w: 21.5,
-      hours: [[19, 24], [18, 22], null, [20, 23], [20, 26], [20, 22], [19, 25], [19, 24], [18, 22], null, 'on', 'on'],
-      pins: [[83, 5.4], [51.5, 21.7], [84.6, 37.6]], shop: [3, 80.4, 63.5] },
+      hours: [[18.5, 23.6], [18.2, 21.6], null, [19.6, 22.7], [19.3, 25.8], [19.8, 22.4], [18.8, 24.9], [18.9, 23.9], [17.9, 21.9], null, 'on', 'on'],
+      pins: [[83, 5.4], [30, 14.2], [51.5, 21.7], [84.6, 37.6], [69.5, 83.6]], shop: [3, 80.4, 63.5] },
     m: { rows: [66.545, 57.403, 33.632, 10.776], h: 8.204, cols: [3.804, 46.196], w: 46.739,
-      hours: [[20, 26], [18, 22], [19, 25], [19, 24], null, 'on', null, 'on'],
-      pins: [[75, 2.7], [27.17, 11.9], [58, 18.4]], shop: [0, 88.2, 100] }
+      hours: [[19.3, 25.8], [17.9, 21.9], [18.8, 24.9], [18.9, 23.9], null, 'on', null, 'on'],
+      pins: [[75, 2.7], [22, 7.6], [27.17, 11.9], [58, 18.4], [89.5, 86.6]], shop: [0, 88.2, 100] }
   };
   const facade = $('#facade'), lights = $('#lights'), pins = $$('.pin'), iron = $('#iron');
-  let lit = [], hour = 20;
+  let lit = [];
 
   function build() {
     const k = small.matches ? 'm' : 'd', H = HOUSE[k];
@@ -28,26 +35,42 @@
       e.style.cssText = `left:${H.cols[c]}%;top:${H.rows[r]}%;width:${H.w}%;height:${H.h}%;background-image:url(img/city/${k}-w${i}.webp)`;
       lights.append(e); lit.push([e, t]);
     });
-    pins.forEach((p, i) => { p.style.left = H.pins[i][0] + '%'; p.style.top = H.pins[i][1] + '%'; });
+    shut(); pins.forEach((p, i) => { p.style.left = H.pins[i][0] + '%'; p.style.top = H.pins[i][1] + '%'; });
     facade.style.setProperty('--sx', H.shop[0] + '%'); facade.style.setProperty('--sy', H.shop[1] + '%'); facade.style.setProperty('--sw', H.shop[2] + '%');
     let n = 0;
     lit.forEach(([e, t]) => { if (t === 'on') setTimeout(() => e.classList.add('on'), calm ? 0 : 700 + 900 * n++); });
     light();
   }
-  const light = () => lit.forEach(([e, t]) => { if (t !== 'on') e.classList.toggle('on', hour >= t[0] && hour < t[1]); });
+  // a window takes about a quarter of an hour, by the clock on the wall, to come up or go down
+  const ramp = v => { v = clamp(v / .28 + .5, 0, 1); return v * v * (3 - 2 * v); };
+  const light = () => lit.forEach(([e, t]) => { if (t !== 'on') e.style.opacity = ramp(shown - t[0]) * ramp(t[1] - shown); });
 
-  /* ---------- look up ---------- */
+  /* ---------- look up: press a light, the answer comes out of it ---------- */
   const UP = [
-    'It belongs to the taller building behind. Street pressure gives out around the sixth floor, so the water is pumped up to a wooden tank and gravity brings it back down.',
-    'The stone in the middle went in last. Until then a timber frame held the whole curve up, and once it was in place they could take the timber away.',
-    'New York began asking for these in the 1860s, after a run of tenement fires. People have used them as bedrooms, gardens and box seats ever since.'
+    ['The barrel', 'It belongs to the taller building behind. Street pressure gives out around the sixth floor, so the water is pumped up to a wooden tank and gravity brings it back down.'],
+    ['The ledge', 'It throws the rain clear of the wall. Plenty of these look like stone and turn out to be pressed metal, painted to match.'],
+    ['The arch', 'The stone in the middle went in last. Until then a timber frame held the whole curve up, and once it was in place they could take the timber away.'],
+    ['The stairs', 'New York began asking for these in the 1860s, after a run of tenement fires. People have used them as bedrooms, gardens and box seats ever since.'],
+    ['The bottom ladder', 'It stops short so nobody can climb up from the street. In a fire, whoever is on the landing lets it down.']
   ];
-  const asks = $$('.ask button');
-  const look = i => {
-    asks.forEach((b, j) => b.setAttribute('aria-pressed', i === j)); pins.forEach((b, j) => b.classList.toggle('on', i === j));
-    swap($('#answer'), UP[i]);
-  };
-  [...asks, ...pins].forEach(b => b.addEventListener('click', () => look(+b.dataset.u)));
+  const tip = $('#tip'), box = $('#pins');
+  let open = -1;
+  function shut() { if (open < 0) return; open = -1; tip.classList.remove('on'); pins.forEach(p => p.setAttribute('aria-expanded', false)); }
+  function show(i, e) {
+    if (i === open) return shut();
+    open = i; pins.forEach((p, j) => p.setAttribute('aria-expanded', i === j));
+    tip.innerHTML = `<b>${UP[i][0]}</b>${UP[i][1]}`;
+    const b = box.getBoundingClientRect(), p = pins[i].getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    const px = p.left + 24, py = p.top + 24, x = e && e.clientX ? e.clientX : px, y = e && e.clientY ? e.clientY : py;
+    const left = clamp(px - w * .3, 16, document.documentElement.clientWidth - w - 16);
+    const below = py + 30 + h < innerHeight - 12 || py - 30 - h < 76, top = below ? py + 28 : py - 28 - h;
+    tip.style.transition = 'none'; tip.classList.remove('on');
+    tip.style.left = left - b.left + 'px'; tip.style.top = top - b.top + 'px'; tip.style.transformOrigin = `${x - left}px ${y - top}px`;
+    void tip.offsetWidth; tip.style.transition = ''; tip.classList.add('on');
+  }
+  pins.forEach((p, i) => p.addEventListener('click', e => show(i, e)));
+  addEventListener('pointerdown', e => { if (open >= 0 && !e.target.closest('.pin,.tip')) shut(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
 
   /* ---------- look in ---------- */
   const NOTE = {
@@ -62,15 +85,45 @@
     25: 'Only the long curtains now.',
     26: 'The last one went off while you were looking for your keys.'
   };
-  const range = $('#hour'), clock = $('#clock');
-  let mine = false;
+  const range = $('#hour'), dial = $('.dial'), night = $('.night');
+  let mine = false, held = false, want = calm ? 20 : 17, shown = want, knob = want, ticking = false, then = 0;
+  // four little drums: each holds the figure now showing and the one coming up under it
+  const drums = $$('#clock span').map(s => { s.innerHTML = '<b></b><b></b>'; return [...s.children]; });
+  const drum = (d, a, b, f) => {
+    if (d.a !== a) d[0].textContent = d.a = a; if (d.b !== b) d[1].textContent = d.b = b;
+    if (a === b) f = 0;
+    d[0].style.transform = `translateY(${-f * 80}%)`; d[1].style.transform = `translateY(${(1 - f) * 80}%)`;
+  };
+  const say = h => { const t = Math.round(h * 6); return String(Math.floor(t / 6) % 24).padStart(2, '0') + ':' + t % 6 + '0'; };
+  function face() {
+    const t = shown * 6 + 1e-4, n = Math.floor(t), m = n % 6, H = Math.floor(n / 6) % 24, G = (H + 1) % 24;
+    let f = t - n; f = f * f * (3 - 2 * f); const c = m === 5 ? f : 0;
+    drum(drums[0], Math.floor(H / 10), Math.floor(G / 10), c); drum(drums[1], H % 10, G % 10, c);
+    drum(drums[2], m, (m + 1) % 6, f); drum(drums[3], 0, 0, 0);
+    dial.style.setProperty('--f', (knob - 17) / 9);
+    night.style.opacity = .74 + .26 * clamp((shown - 17) / 4, 0, 1);
+    light();
+  }
+  function turn(now) {
+    const dt = Math.min(.05, (now - then) / 1000 || .016); then = now;
+    const stop = Math.round(want * 6) / 6;                 // the clock always comes to rest on a whole ten minutes
+    shown += (stop - shown) * (1 - Math.exp(-dt * 6)); knob += (want - knob) * (1 - Math.exp(-dt * (held ? 26 : 8)));
+    if (Math.abs(stop - shown) < .002 && Math.abs(want - knob) < .002) { shown = stop; knob = want; ticking = false; } else requestAnimationFrame(turn);
+    face();
+  }
   function setHour(h) {
-    hour = h; const t = String(h % 24).padStart(2, '0') + ':00';
-    range.value = h; range.style.setProperty('--f', (h - 17) / 9 * 100 + '%'); range.setAttribute('aria-valuetext', t);
-    clock.textContent = t; swap($('#hour-note'), NOTE[h]); light();
+    want = h; range.setAttribute('aria-valuetext', say(h));
+    swap($('#hour-note'), NOTE[h > 25.8 ? 26 : Math.floor(Math.round(h * 6) / 6 + 1e-4)]);
+    if (calm) { shown = Math.round(h * 6) / 6; knob = h; face(); } else if (!ticking) { ticking = true; then = performance.now(); requestAnimationFrame(turn); }
   }
   range.addEventListener('input', () => { mine = true; setHour(+range.value); });
-  range.addEventListener('pointerdown', () => { mine = true; });
+  range.addEventListener('pointerdown', () => { mine = held = true; });
+  ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { held = false; }));
+  range.addEventListener('keydown', e => {                  // arrows: ten minutes, page keys: an hour
+    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 6, PageDown: -6 }[e.key];
+    if (!d) return; e.preventDefault(); mine = true;
+    const h = clamp((Math.round(want * 6) + d) / 6, 17, 26); range.value = h; setHour(h);
+  });
 
   /* ---------- scroll: the evening passes, and the iron stands a little proud of the wall ---------- */
   const inn = $('#in');
@@ -84,8 +137,8 @@
     }
     if (!mine && !calm) {
       const r = inn.getBoundingClientRect(), q = clamp((innerHeight * .8 - r.top) / (innerHeight * .75), 0, 1);
-      const h = 17 + Math.round(q * 4);
-      if (h !== hour) setHour(h);
+      const h = 17 + q * 4;
+      if (Math.abs(h - want) > .01) { range.value = h; setHour(h); }
     }
   }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(scrolled); } };
@@ -163,8 +216,8 @@
   function stop(i) {
     if (i === cur) return; cur = i;
     lines.forEach((l, j) => { l.classList.toggle('on', i === j); l.setAttribute('aria-pressed', i === j); });
-    const [f, alt, cap] = FOUND[i], im = $('img', found); im.src = `img/city/${f}.webp`; im.alt = alt; $('figcaption', found).textContent = cap;
-    im.classList.remove('swap'); void im.offsetWidth; im.classList.add('swap');
+    const [f, alt, cap] = FOUND[i], im = $('img', found);
+    change(found, f, () => { im.src = `img/city/${f}.webp`; im.alt = alt; $('figcaption', found).textContent = cap; });
     if (!G) return; goal = G.stopAt[i];
     if (calm) { reach = goal; draw(); } else if (!running) { running = true; requestAnimationFrame(tick); }
   }
@@ -186,7 +239,8 @@
   new ResizeObserver(grid).observe(plate);
 
   small.addEventListener('change', () => { build(); visit(); ask(); });
-  build(); if (!calm) setHour(17); else setHour(20); visit(); ask();
+  FOUND.forEach(f => { new Image().src = `img/city/${f[0]}.webp`; });
+  build(); range.value = want; setHour(want); face(); visit(); ask();
 
   /* ---------- sign-up (front end only: connect a mail service here) ---------- */
   const form = $('#form'), email = $('#email'), msg = $('#msg');

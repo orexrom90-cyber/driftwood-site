@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://orexrom90-cyber.github.io/driftwood-site/share-city.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
+<style>@view-transition{navigation:auto}</style>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/ysa.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -20,6 +21,11 @@
 <body class="city">
 <a class="skip" href="#in">Skip the view</a>
 
+<nav class="switch" aria-label="Driftwood for">
+  <a href="index.html">Trips</a>
+  <a href="city.html" aria-current="page">Cities</a>
+</nav>
+
 <main id="top">
 
 <!-- One building, read from the roof down to the pavement -->
@@ -27,9 +33,8 @@
   <header class="nav">
     <a class="logo" href="index.html">Driftwood</a>
     <nav aria-label="Main">
-      <a href="index.html">Trips</a>
       <a class="hide-s" href="index.html#price">Price</a>
-      <a href="#start">Get the app</a>
+      <a class="hide-s" href="#start">Get the app</a>
     </nav>
   </header>
 
@@ -56,30 +61,31 @@
     </div>
     <picture class="iron" id="iron" aria-hidden="true"><source media="(max-width:860px)" srcset="img/city/m-iron.webp"><img src="img/city/d-iron.webp" alt=""></picture>
 
-    <div class="pins" aria-hidden="true">
-      <button type="button" tabindex="-1" class="pin on" data-u="0"></button>
-      <button type="button" tabindex="-1" class="pin" data-u="1"></button>
-      <button type="button" tabindex="-1" class="pin" data-u="2"></button>
+    <div class="pins" id="pins">
+      <button type="button" class="pin" aria-expanded="false" aria-label="Ask about the barrel on the roof"></button>
+      <button type="button" class="pin" aria-expanded="false" aria-label="Ask about the ledge"></button>
+      <button type="button" class="pin" aria-expanded="false" aria-label="Ask about the arch"></button>
+      <button type="button" class="pin" aria-expanded="false" aria-label="Ask about the stairs"></button>
+      <button type="button" class="pin" aria-expanded="false" aria-label="Ask about the bottom ladder"></button>
+      <div class="tip" id="tip" role="status"></div>
     </div>
 
     <section class="on-wall t-up" id="up">
       <h2 class="h-s">Point Driftwood at anything above the shop signs.</h2>
       <p>It checks old maps and building records and tells you what it finds. When the records run out, it says so.</p>
-      <div class="ask" role="group" aria-label="Three things on this building">
-        <button type="button" aria-pressed="true" data-u="0">The barrel</button>
-        <button type="button" aria-pressed="false" data-u="1">The arch</button>
-        <button type="button" aria-pressed="false" data-u="2">The stairs</button>
-      </div>
-      <p class="answer" id="answer" aria-live="polite">It belongs to the taller building behind. Street pressure gives out around the sixth floor, so the water is pumped up to a wooden tank and gravity brings it back down.</p>
+      <p class="try">Try it on this building. Press any of the lights.</p>
     </section>
 
     <section class="on-wall t-in" id="in">
       <h2>Look in.</h2>
       <p>At the hours, not the people. Stay on one corner for an evening and Driftwood keeps a note of when the street comes home, eats and goes to bed.</p>
       <div class="hour">
-        <output class="clock" id="clock" for="hour">20:00</output>
+        <div class="clock" id="clock" aria-hidden="true"><span></span><span></span><i>:</i><span></span><span></span></div>
         <label class="vh" for="hour">Time of evening</label>
-        <input id="hour" type="range" min="17" max="26" step="1" value="20" aria-valuetext="20:00">
+        <div class="dial">
+          <input id="hour" type="range" min="17" max="26" step="any" value="20" aria-valuetext="20:00">
+          <i class="track" aria-hidden="true"></i><i class="knob" aria-hidden="true"></i>
+        </div>
         <p class="answer" id="hour-note" aria-live="polite">Dinner. Every window that’s going to be lit is lit.</p>
       </div>
     </section>
@@ -128,19 +134,27 @@
 
 <footer id="start">
   <div class="wrap f-in">
-    <h2>Go home a different way.</h2>
-    <p class="lead">City walks are part of Driftwood. Your first story is free, then it’s $38 a year for every walk and every trip.</p>
-    <form id="form" novalidate>
-      <label for="email">Your email. We’ll send a download link for iPhone and Android.</label>
-      <div class="field">
-        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="msg">
-        <button class="btn light" type="submit">Get the app</button>
+    <div class="out">
+      <div>
+        <h2>Go home a different way.</h2>
+        <p class="lead">City walks are part of Driftwood. Your first story is free, then it’s $38 a year for every walk and every trip.</p>
+        <form id="form" novalidate>
+          <label for="email">Your email. We’ll send a download link for iPhone and Android.</label>
+          <div class="field">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="msg">
+            <button class="btn light" type="submit">Get the app</button>
+          </div>
+          <p id="msg" role="status"></p>
+        </form>
       </div>
-      <p id="msg" role="status"></p>
-    </form>
+      <a class="away" href="index.html">
+        <img src="img/city/sea.webp" alt="A window in the same stone wall, with a beach on the other side of the glass" loading="lazy">
+        <span>Or get out of town.</span>
+        <small>Driftwood for trips</small>
+      </a>
+    </div>
     <div class="foot">
       <a class="logo" href="index.html">Driftwood</a>
-      <p><a href="index.html">Driftwood for trips</a></p>
     </div>
   </div>
 </footer>
