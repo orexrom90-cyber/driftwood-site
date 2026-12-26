@@ -338,3 +338,8 @@ footer :focus-visible,.hero :focus-visible,.nav :focus-visible{outline-color:cur
 .switch{isolation:isolate}
 .nav{padding-right:calc(var(--edge) + 215px)}
 @media (max-width:370px){.switch a{padding:0 12px;font-size:1.04rem}.nav .logo{font-size:1.55rem}}
+
+@media (max-width:820px){
+  .switch{transition:transform .35s var(--ease)}
+  .switch.away:not(:focus-within){transform:translateY(calc(-100% - 40px))}
+}
