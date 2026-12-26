@@ -49,15 +49,14 @@ void main(){
   foam=max(foam,bub*smoothstep(.6,1.,k)*.9);
   foam=max(foam,(1.-smoothstep(.003,.009+.014*n,d))*(.86+.14*bub));
   // older waves further out, sharp towards the beach and torn behind
-  float wob=.55*fbm(vec2(c.x/520.,2.+T*.01))+.05*w.x;
-  float b=fract(d/.34+wob-T*.012);
-  float env=smoothstep(.0,.05,b)*(1.-smoothstep(.05,.55,b));
-  env*=smoothstep(.1,.24,d)*mix(.95,.42,smoothstep(.2,.9,d));
-  env*=smoothstep(.28,.62,ns(vec2(c.x/240.,floor(d/.34+wob-T*.012)*7.+1.)));
-  env*=1.-quiet;
-  float old=1.-smoothstep(env*.2,env*.2+.07,big);
-  float oldf=1.-smoothstep(env*.3,env*.3+.1,fine);
-  foam=max(foam,(old*.7+oldf*.45)*(.7+.3*bub)*env);
+  float wob=.5*fbm(vec2(c.x/560.,2.+T*.01))+.02*w.x;
+  float v=d/.27+wob-T*.012,b=fract(v),id=floor(v);
+  float gap=smoothstep(.46,.70,ns(vec2(c.x/190.+T*.02,id*7.+1.)));
+  float crest=smoothstep(0.,.02,b)*(1.-smoothstep(.02,.06+.10*gap,b));
+  float trail=smoothstep(.02,.06,b)*(1.-smoothstep(.06,.34,b));
+  float grain=smoothstep(.30,.68,fbm(vec2(c.x/46.,-px/9.)+w*2.));
+  float keep=gap*smoothstep(.1,.22,d)*mix(.8,.3,smoothstep(.2,.9,d))*(1.-quiet);
+  foam=max(foam,(crest*(.35+.65*grain)+trail*grain*grain*.32)*keep);
 
   vec3 pearl=vec3(.965,.95,.93),mist=vec3(.796,.835,.859),slate=vec3(.369,.424,.455),deep=vec3(.287,.339,.369);
   vec3 col=mix(mist,slate,smoothstep(.015,.17,d));

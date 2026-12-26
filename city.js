@@ -249,7 +249,7 @@
     const v = email.value.trim(), ok = /^\S+@\S+\.\S+$/.test(v);
     email.setAttribute('aria-invalid', !ok);
     if (!ok) { msg.textContent = v ? 'That address is missing something. It should look like you@example.com.' : 'Type your email first, so we know where to send the link.'; email.focus(); return; }
-    msg.textContent = `The link is on its way to ${v}. Open it on your phone.`;
+    msg.textContent = 'That address works. Driftwood is only a concept for now, so nothing was sent or saved.';
     form.reset();
   });
 })();

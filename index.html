@@ -80,8 +80,28 @@
     </div>
 
     <div class="under">
-      <h2>Driftwood goes through all of it.</h2>
-      <p>214 photos, nine notes, one ferry ticket. It works out where you were, who was there and what order it happened in.</p>
+      <div class="u-head">
+        <h2>Driftwood goes through all of it.</h2>
+        <p>214 photos, nine notes, one ferry ticket. It works out where you were, who was there and what order it happened in.</p>
+      </div>
+      <ol class="days">
+        <li><h3>Tue<span>sday</span></h3><div>
+          <figure data-from=".i-ferry" style="--a:1.2"><img src="img/ferry.webp" alt="A ferry crossing dark blue water"><figcaption>10:52</figcaption><p class="slip">ferry 40 min late. nobody minds??</p></figure>
+          <figure data-from=".i-ripples" style="--a:0.8"><img src="img/ripples.webp" alt="Wet rippled sand reaching to the hills"><figcaption>14:35</figcaption></figure>
+          <figure data-from=".i-dog" style="--a:0.8"><img src="img/dog.webp" alt="Someone in a hat walking a small red dog by the water"><figcaption>15:12</figcaption><p class="slip">find out dog’s name</p></figure>
+          <figure data-from=".i-mug" style="--a:0.8"><img src="img/mug.webp" alt="A yellow mug on a windowsill, rain on the glass"><figcaption>16:20</figcaption><p class="slip">rained at ten to four, as promised</p></figure>
+        </div></li>
+        <li><h3>Wed<span>nesday</span></h3><div>
+          <figure data-from=".i-stones" style="--a:0.8"><img src="img/stones.webp" alt="Tall standing stones in short grass"><figcaption>11:20</figcaption></figure>
+          <figure data-from=".i-hut" style="--a:1.2"><img src="img/hut.webp" alt="A weathered wooden hut below a hill"><figcaption>13:05</figcaption></figure>
+        </div></li>
+        <li><h3>Thu<span>rsday</span></h3><div>
+          <figure data-from=".i-shells" style="--a:0.8"><img src="img/shells.webp" alt="A handful of small shells in an open palm"><figcaption>12:40</figcaption></figure>
+        </div></li>
+        <li><h3>Fri<span>day</span></h3><div>
+          <figure data-from=".i-dunes" style="--a:0.8"><img src="img/dunes.webp" alt="Grass growing on pale dunes"><figcaption>09:15</figcaption></figure>
+        </div></li>
+      </ol>
     </div>
     <div class="melt" aria-hidden="true"></div>
   </div>
@@ -99,8 +119,12 @@
         <button type="button" aria-pressed="false" data-q="1">You stood here for an hour. What happened?</button>
         <button type="button" aria-pressed="false" data-q="2">Twelve photos of a mug?</button>
       </div>
+      <div class="became" aria-live="polite">
+        <p>In the story, your answer becomes</p>
+        <blockquote id="became">Someone walked past with a small red dog called Biscuit, told us it would rain by four, and kept going.</blockquote>
+      </div>
     </div>
-    <div class="phone" aria-live="polite">
+    <div class="phone">
       <div class="screen">
         <div class="bar"><span id="q-time">21:04</span><i></i><span>Harris</span></div>
         <div class="q-photo">
@@ -110,6 +134,11 @@
         </div>
         <p class="q-ask" id="q-ask">Who was the dog?</p>
         <p class="q-ans" id="q-ans">Biscuit! Belongs to the ferry café</p>
+        <form class="q-name" id="dogform" novalidate>
+          <label class="vh" for="dog">Give the dog another name</label>
+          <input id="dog" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Name the dog">
+          <button type="submit">Answer</button>
+        </form>
       </div>
     </div>
   </div>
@@ -126,7 +155,7 @@
       <div class="tale" id="tale">
         <span class="ln" role="button" tabindex="0" data-s="0">The ferry was forty minutes late, and nobody on the pier seemed to mind.</span>
         <span class="ln" role="button" tabindex="0" data-s="1">By the time we reached Luskentyre the tide was so far out that the beach had turned into a floor.</span>
-        <span class="ln" role="button" tabindex="0" data-s="2">Someone walked past with a small red dog called Biscuit, told us it would rain by four, and kept going.</span>
+        <span class="ln" role="button" tabindex="0" data-s="2">Someone walked past with a small red dog called <span class="dog">Biscuit</span>, told us it would rain by four, and kept going.</span>
         <span class="ln" role="button" tabindex="0" data-s="3">It rained at ten to four.</span>
         <span class="ln" role="button" tabindex="0" data-s="4">We watched the rest of it from the kitchen window, taking turns with the good mug.</span>
       </div>
@@ -167,17 +196,18 @@
   <div class="wrap">
     <div class="b-head">
       <h2>Then put it on a shelf.</h2>
-      <p>Any story can be printed and bound in linen. The longer you were away, the thicker the spine.</p>
+      <p>Any story can be printed and bound in linen. The longer you were away, the thicker the spine. Pull one out and read a little.</p>
     </div>
   </div>
   <div class="shelf-row" id="books" role="group" aria-label="Printed trips">
-    <button type="button" class="book b1" style="--t:58;--h:92" aria-expanded="false"><span class="spine">Lisbon, uphill</span><span class="cover"><img src="img/lisbon.webp" alt="" loading="lazy"><b>Lisbon, uphill</b><small>Five days in March</small></span></button>
-    <button type="button" class="book b2" style="--t:84;--h:100" aria-expanded="false"><span class="spine">Lofoten in the dark months</span><span class="cover"><img src="img/lofoten.webp" alt="" loading="lazy"><b>Lofoten in the dark months</b><small>Twelve days in January</small></span></button>
-    <button type="button" class="book b3 open" style="--t:50;--h:96" aria-expanded="true"><span class="spine">Four days on Harris</span><span class="cover"><img src="img/ripples.webp" alt="" loading="lazy"><b>Four days on Harris</b><small>Four days in September</small></span></button>
-    <button type="button" class="book b4" style="--t:64;--h:88" aria-expanded="false"><span class="spine">Sand, mostly</span><span class="cover"><img src="img/dune.webp" alt="" loading="lazy"><b>Sand, mostly</b><small>Seven days in November</small></span></button>
-    <button type="button" class="book b5" style="--t:104;--h:97" aria-expanded="false"><span class="spine">Japan by the back streets</span><span class="cover"><img src="img/japan.webp" alt="" loading="lazy"><b>Japan by the back streets</b><small>Three weeks in May</small></span></button>
+    <button type="button" class="book b1" style="--t:58;--h:92" aria-expanded="false"><span class="spine">Lisbon, uphill</span><span class="cover"><img src="img/lisbon.webp" alt="" loading="lazy"><b>Lisbon, uphill</b><small>Five days in March</small></span><span class="leaf"><span>On the second day we stopped counting stairs and started counting the trams we had just missed. The answer was seven. None of them was going where we thought.</span></span></button>
+    <button type="button" class="book b2" style="--t:84;--h:100" aria-expanded="false"><span class="spine">Lofoten in the dark months</span><span class="cover"><img src="img/lofoten.webp" alt="" loading="lazy"><b>Lofoten in the dark months</b><small>Twelve days in January</small></span><span class="leaf"><span>The sun didn’t come up on Monday, and by Wednesday we had stopped mentioning it. At noon the snow went blue for an hour, and we did everything we had to do in that hour.</span></span></button>
+    <button type="button" class="book b3 open" style="--t:50;--h:96" aria-expanded="true"><span class="spine">Four days on Harris</span><span class="cover"><img src="img/ripples.webp" alt="" loading="lazy"><b>Four days on Harris</b><small>Four days in September</small></span><span class="leaf"><span>On the last morning we drove back to say goodbye to the beach, and it had gone. The tide was in. We said goodbye to the car park.</span></span></button>
+    <button type="button" class="book b4" style="--t:64;--h:88" aria-expanded="false"><span class="spine">Sand, mostly</span><span class="cover"><img src="img/dune.webp" alt="" loading="lazy"><b>Sand, mostly</b><small>Seven days in November</small></span><span class="leaf"><span>We’d been told the desert was quiet. Nobody mentioned the wind, the tent or the goat. On the third night all three arrived at once.</span></span></button>
+    <button type="button" class="book b5" style="--t:104;--h:97" aria-expanded="false"><span class="spine">Japan by the back streets</span><span class="cover"><img src="img/japan.webp" alt="" loading="lazy"><b>Japan by the back streets</b><small>Three weeks in May</small></span><span class="leaf"><span>We gave up on the map somewhere behind the station in Kanazawa. Everything good after that was found by following whoever was carrying shopping.</span></span></button>
   </div>
   <div class="board" aria-hidden="true"></div>
+  <p class="first" id="first" aria-live="polite"></p>
 </section>
 
 <!-- Price and questions -->
@@ -186,6 +216,7 @@
     <div>
       <h2>Your first trip is free. After that, $38 a year.</h2>
       <p class="lead">That covers every trip you take and every trip you’ve already taken. Printed books start at $45.</p>
+      <a class="btn dark" href="#start">Get the app</a>
     </div>
     <div class="faq">
       <details open><summary>Who can see my photos?</summary><p>You, and anyone you send a story to. Your photos aren’t used to train anything, and deleting a trip deletes its photos from Driftwood too.</p></details>
@@ -214,7 +245,7 @@
     <div class="foot">
       <a class="logo" href="#top">Driftwood</a>
       <p><a href="city.html">Driftwood for cities</a></p>
-      <p>Photographs from Pexels.</p>
+      <p>A concept site. Photographs from Pexels.</p>
     </div>
   </div>
 </footer>
